@@ -46,3 +46,4 @@ The application stores data in `data/urls.db`. The directory is created on first
 - Leave `SHORTENER_SECRET_KEY` empty to let the app generate and rotate a managed key in `data/secret.key`.
 - Export additional variables as needed before launching Flask; they are loaded automatically from `.env`.
 # CreateShortUrl
+# CreateShortUrl

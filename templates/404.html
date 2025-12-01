@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Short URL Not Found</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f7f7f7; }
+        .card { background: #fff; padding: 2rem; border-radius: 6px; box-shadow: 0 3px 12px rgba(0,0,0,0.12); max-width: 420px; text-align: center; }
+        a { color: #0069d9; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Link not found</h1>
+        <p>The short code <strong>{{ code }}</strong> could not be found. It may have expired or never existed.</p>
+        <p><a href="{{ url_for('index') }}">Create a new short URL</a></p>
+    </div>
+</body>
+</html>

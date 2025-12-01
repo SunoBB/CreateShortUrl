@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Short Link URL</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0 auto; max-width: 720px; padding: 2rem; background: #f7f7f7; }
+        h1 { text-align: center; }
+        form { display: flex; gap: 0.5rem; margin: 2rem 0; }
+        input[type="url"] { flex: 1; padding: 0.75rem; font-size: 1rem; }
+        button { padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; background: #0069d9; border: none; color: #fff; border-radius: 4px; }
+        button:hover { background: #0053ab; }
+        .message { padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+        .error { background: #ffe0e0; color: #821414; }
+        .success { background: #e4f6e8; color: #175d2b; }
+        .recent { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
+        a { color: #0069d9; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .short-url-box { display: flex; align-items: center; gap: 0.5rem; }
+        .short-url-box input { flex: 1; padding: 0.5rem; font-size: 0.95rem; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+    </style>
+</head>
+<body>
+    <h1>Short Link URL</h1>
+    <p>Paste a long link and receive a short, easy to share URL.</p>
+
+    {% if error %}
+        <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    {% if short_url %}
+        <div class="message success">
+            <div class="short-url-box">
+                <strong>Short URL:</strong>
+                <input type="text" value="{{ short_url }}" readonly onclick="this.select();">
+            </div>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        <label for="original_url" class="visually-hidden">Long URL</label>
+        <input id="original_url" name="original_url" type="url" placeholder="https://example.com/very/long/link" required>
+        <button type="submit">Shorten</button>
+    </form>
+
+    {% if recent_urls %}
+        <section class="recent">
+            <h2>Recent URLs</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Short</th>
+                        <th>Original</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in recent_urls %}
+                        <tr>
+                            <td><a href="{{ url_for('follow_code', code=item.code) }}" target="_blank" rel="noopener">{{ request.host_url }}{{ item.code }}</a></td>
+                            <td><a href="{{ item.original_url }}" target="_blank" rel="noopener">{{ item.original_url }}</a></td>
+                            <td>{{ item.created_at }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    {% endif %}
+</body>
+</html>
